@@ -30,13 +30,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "tizumark";
-  version = "1.2.7";
+  version = "1.2.8";
 
   src = fetchFromGitHub {
     owner = "tizuio";
     repo = "TizuMark";
     rev = "v${version}";
-    hash = "sha256-uSxeoee0DQ3m+zMkzexEuFAlevLEEkvhxrTWZuOG3hA=";
+    hash = "sha256-j2R6jjZ5IS4/FGNClckAtnRYt0xb8Zgtmz33ij99qvw=";
   };
 
   cargoRoot = "src-tauri";
