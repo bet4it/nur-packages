@@ -29,7 +29,7 @@
 }:
 
 let
-  version = "0.18.1";
+  version = "0.19.4";
 
   # Prebuilt pdfium pinned to chromium/7897 (what liteparse-pdfium-sys
   # expects). Pointed at via env vars so its build script skips download.
@@ -99,7 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "poco-ai";
     repo = "Agentero";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-R8dsUyKUPk3G6fWofcRXhc6E9vo60UA1EymZRRwPqqw=";
+    hash = "sha256-81aedHdSalxjXFp3Uijhuns6SCefNT5g681z71uIkoE=";
   };
 
   # Vendor the whole workspace so the `cli` member (built in preBuild) is
@@ -108,12 +108,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # remove it to let cargo fall back to the workspace-root Cargo.lock.
   cargoRoot = "./.";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-H93OyBQSW7GybMnRw0ug+DpJ3Nm6qStIkRNJXyzzX8c=";
+  cargoHash = "sha256-73oTes7cSkG/ZVW3Uvue8bN7VCcNsXDfuGjqNvNb8J4=";
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_11; }) {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 4;
-    hash = "sha256-FwdJ+witm7VOlyAkZP73nBQ/+Zq7dn9mG+oB6mlsguI=";
+    hash = "sha256-cHR6omTb+TmvFouKvy8N8RRyJA5uoG93Ii3bXMzW2S0=";
   };
   pnpmRoot = ".";
 
