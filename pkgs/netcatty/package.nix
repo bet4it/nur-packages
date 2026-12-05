@@ -29,17 +29,17 @@ let
 in
 buildNpmPackage rec {
   pname = "netcatty";
-  version = "1.1.90";
+  version = "1.2.2";
 
   src = fetchFromGitHub {
     owner = "binaricat";
     repo = "Netcatty";
     rev = "v${version}";
-    hash = "sha256-S8EEi3R5aJt/XCBwvs9LCIiTRY+1tjhAm+DeYbLoLAA=";
+    hash = "sha256-X+bC2fcWYhsQ+rz1pAUUcqABNv7yiF1CogUu/spu/O4=";
   };
 
   nodejs = nodejs_22;
-  npmDepsHash = "sha256-mx25T2G6bTk6N7qujWaQ52NFicoJnWN16y0neRLxCzA=";
+  npmDepsHash = "sha256-FkUsFnOpEvHLfm6rTKQs/glyMy8kBp42Q1odR2Bl8J4=";
 
   npmFlags = [
     "--ignore-scripts"
