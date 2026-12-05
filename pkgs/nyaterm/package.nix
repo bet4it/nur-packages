@@ -15,6 +15,7 @@
   dbus,
   openssl,
   aws-lc,
+  udev,
   libxkbcommon,
   wayland,
   libxcb,
@@ -46,10 +47,6 @@ rustPlatform.buildRustPackage rec {
     "nyaterm-app"
     "-p"
     "nyaterm-mcp"
-    "-p"
-    "nyaterm-rdp-helper"
-    "-p"
-    "nyaterm-vnc-helper"
   ];
 
   nativeBuildInputs = [
@@ -69,6 +66,7 @@ rustPlatform.buildRustPackage rec {
     dbus
     openssl
     aws-lc
+    udev
     libxkbcommon
     wayland
     libxcb
