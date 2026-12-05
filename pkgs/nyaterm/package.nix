@@ -30,16 +30,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "nyaterm";
-  version = "2.0.8";
+  version = "2.0.9";
 
   src = fetchFromGitHub {
     owner = "nyakang";
     repo = "nyaterm";
     rev = "v${version}";
-    hash = "sha256-1VyvM1FT07G/odvrUWDm1Rc/72noiGdQVV0yckD7rZg=";
+    hash = "sha256-yHq1sWWFdf14nK0IoF5rdzdsUIOWJUjEYs1NovbWM7k=";
   };
 
-  cargoHash = "sha256-QHME56D2HHt5s2nd23rTQb/AGyddmkfDFMvPEOY+MG0=";
+  cargoHash = "sha256-AoLKVBQMnCjeNp/kXO4SJrRBaUbhOiqj8JyJrnBZu3c=";
 
   cargoBuildFlags = [
     "-p"
