@@ -23,18 +23,18 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "claude-code-history-viewer";
-  version = "2.1.1";
+  version = "2.2.5";
 
   src = fetchFromGitHub {
     owner = "jhlee0409";
     repo = "claude-code-history-viewer";
     rev = "v${version}";
-    hash = "sha256-/eYbPY+e8z65O8UvYiajWfvDzeUtW5bfuKzhx0sXNUk=";
+    hash = "sha256-LtfcRh5VDFBCrtnApzsjGQyDJLuBRC89c/VOkNffKoY=";
   };
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_10; }) {
     inherit pname version src;
-    hash = "sha256-fACUp6t9fXNu2QBZuj83wi7BdKfpw6cRcFf6QfD/05I=";
+    hash = "sha256-0z2G6fuB/0PkroumhPYNnXmXrA1xYsMHGGUapEh9nhw=";
     fetcherVersion = 3;
   };
 
