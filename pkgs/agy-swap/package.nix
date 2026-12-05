@@ -17,7 +17,7 @@ buildGo127Module rec {
     owner = "aklkbqx";
     repo = "agy-swap";
     rev = "v${version}";
-    hash = "sha256-4xxLCSNyYrdIy6ShebWP9uCw7/RsLjvoUO2zynYThzc=";
+    hash = "sha256-by+d+7XBkOVJuFYFbaG9FGozNYfFk3cTA3vwgT7nu30=";
   };
 
   vendorHash = "sha256-BkZLqv16ymOkOGUKmk+x0S3c8jxxZaK0djBFQGZBBPE=";
