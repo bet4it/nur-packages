@@ -25,13 +25,14 @@
   sqlite,
   aws-lc,
   zstd,
+  cacert,
   webkitgtk_4_1,
 }:
 
 let
-  version = "0.18.1";
+  version = "0.19.4";
 
-  # Prebuilt pdfium pinned to chromium/7897 (what liteparse-pdfium-sys
+  # Prebuilt pdfium pinned to chromium/8172 (what liteparse-pdfium-sys
   # expects). Pointed at via env vars so its build script skips download.
   pdfiumAsset = {
     "x86_64-linux" = "pdfium-linux-x64";
@@ -42,10 +43,10 @@ let
     pname = "pdfium-prebuilt";
     inherit version;
     src = fetchurl {
-      url = "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F7897/${pdfiumAsset}.tgz";
+      url = "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8172/${pdfiumAsset}.tgz";
       hash = {
-        "x86_64-linux" = "sha256-r5byH9jp1TlVAT2tHRewA9ASACXnh7fOYRpoXVcodZQ=";
-        "aarch64-linux" = "sha256-6B7ER90ACX6y/CbP+IvlPqMhSVcRpDr56ntQvr3qkiY=";
+        "x86_64-linux" = "sha256-hWLytWv/d7Gp9VmAf7QTOjiX1SKJc7NZPPVvxTfDy40=";
+        "aarch64-linux" = "sha256-sU9AomceyvbvLCEZ+o3A9ic7MtYUS6GR7SIGXc4A42c=";
       }.${stdenv.hostPlatform.system} or lib.fakeHash;
     };
     dontUnpack = true;
@@ -63,12 +64,12 @@ let
   # they already live under `$HOME/.tesseract-rs/`. Pre-fetch everything so
   # the build is fully offline.
   leptonicaSrc = fetchzip {
-    url = "https://github.com/DanBloomberg/leptonica/archive/refs/tags/1.84.1.zip";
-    hash = "sha256-SAJVm+Qn/HuiENKa5cLRnqezwKPlNWJBGIRScYObkSw=";
+    url = "https://github.com/DanBloomberg/leptonica/archive/refs/tags/1.87.0.zip";
+    hash = "sha256-d67gxWmWN3WfSPuHrjpC+emLyQswJbKV7gzm7D4bpI0=";
   };
   tesseractSrc = fetchzip {
-    url = "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.3.4.zip";
-    hash = "sha256-IKxzDhSM+BPsKyQP3mADAkpRSGHs4OmdFIA+Txt084M=";
+    url = "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.2.zip";
+    hash = "sha256-VLmKwycJK66fFkdWOSYO5OJkJC8MTWKTQWIVb243ekc=";
   };
   engTraineddata = fetchurl {
     url = "https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata";
@@ -99,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "poco-ai";
     repo = "Agentero";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-R8dsUyKUPk3G6fWofcRXhc6E9vo60UA1EymZRRwPqqw=";
+    hash = "sha256-81aedHdSalxjXFp3Uijhuns6SCefNT5g681z71uIkoE=";
   };
 
   # Vendor the whole workspace so the `cli` member (built in preBuild) is
@@ -108,12 +109,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # remove it to let cargo fall back to the workspace-root Cargo.lock.
   cargoRoot = "./.";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-H93OyBQSW7GybMnRw0ug+DpJ3Nm6qStIkRNJXyzzX8c=";
+  cargoHash = "sha256-73oTes7cSkG/ZVW3Uvue8bN7VCcNsXDfuGjqNvNb8J4=";
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_11; }) {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 4;
-    hash = "sha256-FwdJ+witm7VOlyAkZP73nBQ/+Zq7dn9mG+oB6mlsguI=";
+    hash = "sha256-cHR6omTb+TmvFouKvy8N8RRyJA5uoG93Ii3bXMzW2S0=";
   };
   pnpmRoot = ".";
 
@@ -156,10 +157,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preConfigure = ''
     export HOME=$TMPDIR
-    mkdir -p "$HOME/.tesseract-rs/third_party" "$HOME/.tesseract-rs/tessdata"
-    cp -r --no-preserve=mode ${leptonicaSrc} "$HOME/.tesseract-rs/third_party/leptonica"
-    cp -r --no-preserve=mode ${tesseractSrc} "$HOME/.tesseract-rs/third_party/tesseract"
-    chmod -R u+w "$HOME/.tesseract-rs/third_party"
+    # tesseract-rs 0.4.2 constructs a reqwest HTTP client in download_tessdata()
+    # before checking whether tessdata files already exist on disk.
+    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+    mkdir -p "$HOME/.tesseract-rs/build/0.4.2/third_party" "$HOME/.tesseract-rs/tessdata"
+    cp -r --no-preserve=mode ${leptonicaSrc} "$HOME/.tesseract-rs/build/0.4.2/third_party/leptonica"
+    cp -r --no-preserve=mode ${tesseractSrc} "$HOME/.tesseract-rs/build/0.4.2/third_party/tesseract"
+    chmod -R u+w "$HOME/.tesseract-rs/build/0.4.2/third_party"
     cp ${engTraineddata} "$HOME/.tesseract-rs/tessdata/eng.traineddata"
     cp ${turTraineddata} "$HOME/.tesseract-rs/tessdata/tur.traineddata"
   '';
