@@ -1,0 +1,21 @@
+{
+  "tesseractRsVersion": "0.4.2",
+  "leptonicaSrc": {
+    "url": "https://github.com/DanBloomberg/leptonica/archive/refs/tags/1.87.0.zip",
+    "hash": "sha256-d67gxWmWN3WfSPuHrjpC+emLyQswJbKV7gzm7D4bpI0="
+  },
+  "tesseractSrc": {
+    "url": "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.2.zip",
+    "hash": "sha256-VLmKwycJK66fFkdWOSYO5OJkJC8MTWKTQWIVb243ekc="
+  },
+  "pdfium": {
+    "x86_64-linux": {
+      "url": "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8172/pdfium-linux-x64.tgz",
+      "hash": "sha256-hWLytWv/d7Gp9VmAf7QTOjiX1SKJc7NZPPVvxTfDy40="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8172/pdfium-linux-arm64.tgz",
+      "hash": "sha256-sU9AomceyvbvLCEZ+o3A9ic7MtYUS6GR7SIGXc4A42c="
+    }
+  }
+}
