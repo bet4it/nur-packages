@@ -11,13 +11,13 @@
 
 buildGo127Module rec {
   pname = "agy-swap";
-  version = "2.20.1";
+  version = "3.0.2";
 
   src = fetchFromGitHub {
     owner = "aklkbqx";
     repo = "agy-swap";
     rev = "v${version}";
-    hash = "sha256-by+d+7XBkOVJuFYFbaG9FGozNYfFk3cTA3vwgT7nu30=";
+    hash = "sha256-lICyFQcyeIAdCdfPpDuIC6p0Ukuje3ZEtJvq0InqxcI=";
   };
 
   vendorHash = "sha256-BkZLqv16ymOkOGUKmk+x0S3c8jxxZaK0djBFQGZBBPE=";
