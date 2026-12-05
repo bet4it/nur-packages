@@ -65,23 +65,23 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "agy-switch";
-  version = "4.10.18";
+  version = "4.10.20";
 
   src = fetchFromGitHub {
     owner = "anglee0323";
     repo = "agy-switch";
     rev = "v${version}";
-    hash = "sha256-ThURk2kXFY4XgXvrFKJM8LXEPHZaMdXRoh0oHVubBd0=";
+    hash = "sha256-q2IGPEuxlpg8ye9x/yBwK3LFXvZIVFX8ECCKBp0azOg=";
   };
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-I11jFh65Ws/ECpI1pHRZZZ0L3QDyv6tGaeOnXUzLd8Q=";
+  cargoHash = "sha256-wwQP4eZAgVoY2BZuPhPcK+PQfVYKQLk1nNj6seG9Wfw=";
 
   npmDeps = fetchNpmDeps {
     name = "${pname}-${version}-npm-deps";
     inherit src;
-    hash = "sha256-5T7gfFw09aJ6nYvfTUE1O0QoU3sK24izqICceGFoJYY=";
+    hash = "sha256-KedTd7uJshSG5GFmwDRC85RcFhNMMDvaOelA3T5ze1U=";
   };
 
   nativeBuildInputs = [
