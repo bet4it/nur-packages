@@ -23,16 +23,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "meku";
-  version = "1.0.4";
+  version = "1.0.5";
 
   src = fetchFromGitHub {
     owner = "mebishp";
     repo = "meku";
     rev = "v${version}";
-    hash = "sha256-CKHgh6K6vzKzD8bArmw/GojV41TqQ8RQzO5lSV5xNmc=";
+    hash = "sha256-OvUsaNk6kk/mmdDw2KiMm0odzG88VX9GHgvS/jYqtls=";
   };
 
-  cargoHash = "sha256-Fz8oqgzAQkhKoM/x7ve05aCm8p1PBqGVlNyVFt3pezM=";
+  cargoHash = "sha256-rxff3hwOwhZUoJ8YHFIVrgpBIp7ruhK/FYZDsIhCWPs=";
 
   nativeBuildInputs = [
     pkg-config
