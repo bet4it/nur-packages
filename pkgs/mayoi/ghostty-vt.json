@@ -1,0 +1,10 @@
+{
+  "x86_64-linux": {
+    "url": "https://github.com/sorrycc/mygo/releases/download/libghostty-vt-9cd19b40de63/libghostty-vt-linux-amd64.so",
+    "hash": "sha256-sDciJTyhZkZllUwMMNLC+fDUMfsgdCJYqSlZJ/oA7HQ="
+  },
+  "aarch64-linux": {
+    "url": "https://github.com/sorrycc/mygo/releases/download/libghostty-vt-9cd19b40de63/libghostty-vt-linux-arm64.so",
+    "hash": "sha256-lamRp48gDd1KrnmMQw8I0xIq7dmRvezbGQxLvGb0RrQ="
+  }
+}

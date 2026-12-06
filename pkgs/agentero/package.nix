@@ -5,7 +5,10 @@
   fetchurl,
   fetchzip,
   cmake,
+  _experimental-update-script-combinators,
   nix-update-script,
+  python3,
+  writeShellApplication,
   rustPlatform,
   pkg-config,
   openssl,
@@ -19,18 +22,14 @@
 let
   version = "0.19.4";
 
+  assets = lib.importJSON ./assets.json;
+
   # tesseract-rs (via liteparse's `tesseract` feature) builds leptonica +
   # tesseract from source and downloads the source zips + traineddata unless
   # they already live under `$HOME/.tesseract-rs/`. Pre-fetch everything so
   # the build is fully offline.
-  leptonicaSrc = fetchzip {
-    url = "https://github.com/DanBloomberg/leptonica/archive/refs/tags/1.87.0.zip";
-    hash = "sha256-d67gxWmWN3WfSPuHrjpC+emLyQswJbKV7gzm7D4bpI0=";
-  };
-  tesseractSrc = fetchzip {
-    url = "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.2.zip";
-    hash = "sha256-VLmKwycJK66fFkdWOSYO5OJkJC8MTWKTQWIVb243ekc=";
-  };
+  leptonicaSrc = fetchzip assets.leptonicaSrc;
+  tesseractSrc = fetchzip assets.tesseractSrc;
   engTraineddata = fetchurl {
     url = "https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata";
     hash = "sha256-goCu0Hgv4nJXpo6hD+fvMkyg+Nhb0v0UXRwrVgvLZro=";
@@ -40,23 +39,15 @@ let
     hash = "sha256-4MMzjcF1A9x9M1pQfJrgGytGz9B1YRceHhrFXYXo5Dg=";
   };
 
-  # Prebuilt pdfium pinned to chromium/8172 (what liteparse-pdfium-sys
-  # expects). Pointed at via env vars so its build script skips download.
-  pdfiumAsset = {
-    "x86_64-linux" = "pdfium-linux-x64";
-    "aarch64-linux" = "pdfium-linux-arm64";
-  }.${stdenv.hostPlatform.system} or (throw "no pdfium asset for ${stdenv.hostPlatform.system}");
-
+  # Prebuilt pdfium pinned to what liteparse-pdfium-sys expects (synced in
+  # assets.json). Pointed at via env vars so its build script skips download.
   pdfium = stdenv.mkDerivation {
     pname = "pdfium-prebuilt";
     inherit version;
-    src = fetchurl {
-      url = "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8172/${pdfiumAsset}.tgz";
-      hash = {
-        "x86_64-linux" = "sha256-hWLytWv/d7Gp9VmAf7QTOjiX1SKJc7NZPPVvxTfDy40=";
-        "aarch64-linux" = "sha256-sU9AomceyvbvLCEZ+o3A9ic7MtYUS6GR7SIGXc4A42c=";
-      }.${stdenv.hostPlatform.system} or lib.fakeHash;
-    };
+    src = fetchurl (
+      assets.pdfium.${stdenv.hostPlatform.system}
+      or (throw "no pdfium asset for ${stdenv.hostPlatform.system}")
+    );
     dontUnpack = true;
     dontBuild = true;
     installPhase = ''
@@ -64,6 +55,14 @@ let
       mkdir -p $out
       tar xzf $src -C $out
       runHook postInstall
+    '';
+  };
+
+  updateAssets = writeShellApplication {
+    name = "agentero-update-assets";
+    runtimeInputs = [ python3 ];
+    text = ''
+      python3 ${./update-assets.py}
     '';
   };
 in
@@ -116,13 +115,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preConfigure = ''
     export HOME=$TMPDIR
-    # tesseract-rs 0.4.2 constructs a reqwest HTTP client in download_tessdata()
+    # tesseract-rs >= 0.4.2 constructs a reqwest HTTP client in download_tessdata()
     # before checking whether tessdata files already exist on disk.
     export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-    mkdir -p "$HOME/.tesseract-rs/build/0.4.2/third_party" "$HOME/.tesseract-rs/tessdata"
-    cp -r --no-preserve=mode ${leptonicaSrc} "$HOME/.tesseract-rs/build/0.4.2/third_party/leptonica"
-    cp -r --no-preserve=mode ${tesseractSrc} "$HOME/.tesseract-rs/build/0.4.2/third_party/tesseract"
-    chmod -R u+w "$HOME/.tesseract-rs/build/0.4.2/third_party"
+    mkdir -p "$HOME/.tesseract-rs/build/${assets.tesseractRsVersion}/third_party" "$HOME/.tesseract-rs/tessdata"
+    cp -r --no-preserve=mode ${leptonicaSrc} "$HOME/.tesseract-rs/build/${assets.tesseractRsVersion}/third_party/leptonica"
+    cp -r --no-preserve=mode ${tesseractSrc} "$HOME/.tesseract-rs/build/${assets.tesseractRsVersion}/third_party/tesseract"
+    chmod -R u+w "$HOME/.tesseract-rs/build/${assets.tesseractRsVersion}/third_party"
     cp ${engTraineddata} "$HOME/.tesseract-rs/tessdata/eng.traineddata"
     cp ${turTraineddata} "$HOME/.tesseract-rs/tessdata/tur.traineddata"
   '';
@@ -145,13 +144,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   passthru = {
-    updateScript = nix-update-script {
-      extraArgs = [
-        "--url=https://github.com/poco-ai/Agentero"
-        "--use-github-releases"
-        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-      ];
-    };
+    updateScript = _experimental-update-script-combinators.sequence [
+      (nix-update-script {
+        extraArgs = [
+          "--url=https://github.com/poco-ai/Agentero"
+          "--use-github-releases"
+          "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
+        ];
+      })
+      (lib.getExe updateAssets)
+    ];
   };
 
   meta = {

@@ -21,7 +21,10 @@
   libayatana-appindicator,
   libpulseaudio,
   alsa-lib,
+  _experimental-update-script-combinators,
   nix-update-script,
+  python3,
+  writeShellApplication,
 }:
 
 let
@@ -43,20 +46,23 @@ let
     startupWMClass = "Mayoi";
   };
 
-  # MyGo pins libghostty-vt to commit befcdfd2c3a1, which defines symbols
-  # like ghostty_terminal_compress. The libghostty-vt in nixpkgs is an older
-  # snapshot (commit 22d13172) where those symbols are missing, causing runtime
-  # ABI check failure. Hence we use the upstream pinned prebuilt library.
-  ghosttyVt = fetchurl {
-    x86_64-linux = {
-      url = "https://github.com/egoist/mygo/releases/download/libghostty-vt-befcdfd2c3a1/libghostty-vt-linux-amd64.so";
-      hash = "sha256-nc2K8N5nd4pWH0NstnOp+xc4vo+gCEna1JYGuu0eV9c=";
-    };
-    aarch64-linux = {
-      url = "https://github.com/egoist/mygo/releases/download/libghostty-vt-befcdfd2c3a1/libghostty-vt-linux-arm64.so";
-      hash = "sha256-+xY/jxIyBpVnUfHE8DA7QImVE7fcFxqKuNhbp81UG8A=";
-    };
-  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+  # MyGo pins a specific libghostty-vt snapshot in plugins/terminal/mygo-plugin.json
+  # and validates its ABI at runtime via ghostty_type_json. The libghostty-vt in
+  # nixpkgs does not match that exact ABI, so we fetch the upstream pinned prebuilt
+  # library recorded in ghostty-vt.json (synced automatically by updateScript).
+  ghosttyVtMeta = lib.importJSON ./ghostty-vt.json;
+  ghosttyVt = fetchurl (
+    ghosttyVtMeta.${stdenv.hostPlatform.system}
+    or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
+  );
+
+  updateGhosttyVt = writeShellApplication {
+    name = "mayoi-update-ghostty-vt";
+    runtimeInputs = [ python3 ];
+    text = ''
+      python3 ${./update-ghostty-vt.py}
+    '';
+  };
 in
 buildGo127Module rec {
   pname = "mayoi";
@@ -144,12 +150,15 @@ buildGo127Module rec {
       }
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--url=https://github.com/sorrycc/Mayoi"
-      "--use-github-releases"
-    ];
-  };
+  passthru.updateScript = _experimental-update-script-combinators.sequence [
+    (nix-update-script {
+      extraArgs = [
+        "--url=https://github.com/sorrycc/Mayoi"
+        "--use-github-releases"
+      ];
+    })
+    (lib.getExe updateGhosttyVt)
+  ];
 
   meta = {
     description = "Small, fast code editor written in Go with native GPU UI via MyGo";
