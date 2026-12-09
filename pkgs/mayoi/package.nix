@@ -4,12 +4,13 @@
   buildGo127Module,
   fetchFromGitHub,
   fetchurl,
-  makeWrapper,
+  wrapGAppsHook3,
   copyDesktopItems,
   makeDesktopItem,
   autoPatchelfHook,
   gtk3,
   glib,
+  shared-mime-info,
   cairo,
   gdk-pixbuf,
   libepoxy,
@@ -93,7 +94,7 @@ buildGo127Module rec {
   doCheck = false;
 
   nativeBuildInputs = [
-    makeWrapper
+    wrapGAppsHook3
     copyDesktopItems
     autoPatchelfHook
   ];
@@ -128,9 +129,12 @@ buildGo127Module rec {
 
     mkdir -p $out/lib/mayoi
     install -Dm755 ${ghosttyVt} $out/lib/mayoi/libghostty-vt.so
+  '';
 
-    wrapProgram $out/bin/mayoi \
-      --set MYGO_GHOSTTY_VT $out/lib/mayoi/libghostty-vt.so \
+  preFixup = ''
+    gappsWrapperArgs+=(
+      --set MYGO_GHOSTTY_VT "$out/lib/mayoi/libghostty-vt.so"
+      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
       --prefix LD_LIBRARY_PATH : ${
         lib.makeLibraryPath [
           gtk3
@@ -148,6 +152,7 @@ buildGo127Module rec {
           alsa-lib
         ]
       }
+    )
   '';
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
