@@ -5,6 +5,7 @@
   fetchFromGitHub,
   fetchurl,
   wrapGAppsHook3,
+  makeWrapper,
   copyDesktopItems,
   makeDesktopItem,
   autoPatchelfHook,
@@ -95,9 +96,15 @@ buildGo127Module rec {
 
   nativeBuildInputs = [
     wrapGAppsHook3
+    makeWrapper
     copyDesktopItems
     autoPatchelfHook
   ];
+
+  # MyGo/GTK derive the Wayland app_id from the process name. Mayoi's
+  # detached launcher restarts itself through os.Executable(), so keep the
+  # real ELF at a stable basename instead of wrapping it as .mayoi-wrapped.
+  dontWrapGApps = true;
 
   buildInputs = [
     gtk3
@@ -119,13 +126,14 @@ buildGo127Module rec {
   desktopItems = [ desktopItem ];
 
   postInstall = ''
+    mkdir -p "$out/libexec"
+    mv "$out/bin/mayoi" "$out/libexec/mayoi"
+
     install -Dm644 resources/icon.png $out/share/icons/hicolor/1024x1024/apps/mayoi.png
     ln -s mayoi.png $out/share/icons/hicolor/1024x1024/apps/Mayoi.png
 
     install -Dm644 resources/icon.png $out/share/pixmaps/mayoi.png
     ln -s mayoi.png $out/share/pixmaps/Mayoi.png
-
-    ln -s mayoi $out/bin/Mayoi
 
     mkdir -p $out/lib/mayoi
     install -Dm755 ${ghosttyVt} $out/lib/mayoi/libghostty-vt.so
@@ -153,6 +161,13 @@ buildGo127Module rec {
         ]
       }
     )
+  '';
+
+  # Let wrapGAppsHook3 assemble its runtime environment, then put that
+  # environment on a launcher without renaming the real executable.
+  postFixup = ''
+    makeWrapper "$out/libexec/mayoi" "$out/bin/mayoi" "''${gappsWrapperArgs[@]}"
+    ln -s mayoi "$out/bin/Mayoi"
   '';
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
