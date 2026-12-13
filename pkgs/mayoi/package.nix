@@ -68,16 +68,16 @@ let
 in
 buildGo127Module rec {
   pname = "mayoi";
-  version = "0.23.11";
+  version = "0.23.12";
 
   src = fetchFromGitHub {
     owner = "sorrycc";
     repo = "Mayoi";
     rev = "v${version}";
-    hash = "sha256-I6olBsofiTP8POYRtYoTWFY86qOaUf0iJC35AGC7csg=";
+    hash = "sha256-u6QMX4TjcYKQhU7BKKPEWj8yTLaTklkeI8lR5ngpr2k=";
   };
 
-  vendorHash = "sha256-1TSPBpDIlqC7hfPy4Qt79q03sex5w/3x3oLcgb5I5O8=";
+  vendorHash = "sha256-W7rrtodYDjfRGy2XPjRL8fo/2SHp0Z3mG3nXEGuW5aQ=";
 
   subPackages = [ "cmd/mayoi" ];
 
