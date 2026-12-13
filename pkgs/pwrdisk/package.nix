@@ -21,16 +21,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "pwrdisk";
-  version = "0.28.1";
+  version = "0.30.0";
 
   src = fetchFromGitHub {
     owner = "pwrdrvr";
     repo = "PwrDisk";
     tag = "v${version}";
-    hash = "sha256-NxGWlXud8It2ew2WLv/6DK0OSS6jHpLUF+klt4SXNN8=";
+    hash = "sha256-LEIyBs9hpj5Z7jaSaUqCcDDtRi6VnRhWCGGGLXZgeCU=";
   };
 
-  cargoHash = "sha256-GOiO2nw+Ej1KaYouQZLiOSjow+QZJf94vMAZl7ycRjs=";
+  cargoHash = "sha256-hOiAr3d7RmJMTZ6D9r2gil/U0tsYsj/5wc9F5eLTLiY=";
 
   cargoBuildFlags = [
     "--ignore-rust-version"
