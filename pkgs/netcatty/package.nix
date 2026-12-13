@@ -29,13 +29,13 @@ let
 in
 buildNpmPackage rec {
   pname = "netcatty";
-  version = "1.2.2";
+  version = "1.2.3";
 
   src = fetchFromGitHub {
     owner = "binaricat";
     repo = "Netcatty";
     rev = "v${version}";
-    hash = "sha256-X+bC2fcWYhsQ+rz1pAUUcqABNv7yiF1CogUu/spu/O4=";
+    hash = "sha256-g+kwJGwLpCJFEO7VUUoD1H6FjCjNU+AhVSpv7OzN/bY=";
   };
 
   nodejs = nodejs_22;
