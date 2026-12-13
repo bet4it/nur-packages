@@ -20,13 +20,13 @@
 
 let
   pname = "sniffy";
-  version = "0.1.0-beta.7";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "mintfog";
     repo = "sniffy";
     tag = "v${version}";
-    hash = "sha256-LUG38VpdsrPOP67HsLiDmnuLAF9/hvpMc0Zl6tTsL+Y=";
+    hash = "sha256-7KEl7GtlWlMLfsB0jyKyVWjfgHo0RVjiLFBB2/noYmQ=";
   };
 
   sniffy-web = buildNpmPackage {
@@ -69,7 +69,7 @@ in
 buildGoModule rec {
   inherit pname version src;
 
-  vendorHash = "sha256-sM32LYO4J8o8mGm+5O4yiE/1oOADpfzef0Mg7FAhAUM=";
+  vendorHash = "sha256-uWSfLGpnv/wAGaYcN4gca1ZrVMvRZUw52nUBwQkZpJw=";
 
   subPackages = [
     "cmd/sniffy"
