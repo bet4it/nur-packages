@@ -22,13 +22,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "shell360";
-  version = "0.2.8";
+  version = "0.2.10";
 
   src = fetchFromGitHub {
     owner = "nashaofu";
     repo = "shell360";
     rev = "v${version}";
-    hash = "sha256-Hn21RjTXuXinESrQJq8Wn3CM9gc8iTi5QxnnQucHwRw=";
+    hash = "sha256-vCKsZfmWbJbW1BTXLIKglagEBmwIiLEX137kY8jMpBM=";
   };
 
   nativeBuildInputs = [
@@ -55,10 +55,10 @@ rustPlatform.buildRustPackage rec {
     inherit pname version src;
     pnpm = pnpm_10;
     fetcherVersion = 4;
-    hash = "sha256-n1nueujviWOV0eGk1On2NbfSwthaHsJUTP5lkJZ7tIg=";
+    hash = "sha256-McJeLwj/8/0keNuP0vZRIdz24jhiqi87oYXMTBKIffc=";
   };
 
-  cargoHash = "sha256-iXANKjHMmZQfSe5lRJclYU5utm8scjMyC2SvTpbC4CY=";
+  cargoHash = "sha256-ttNvI2F8ypyc3sK1qqPm8RD7nMS5lN11JHueqTwxaWk=";
 
   postPatch = ''
     substituteInPlace src-tauri/tauri.conf.json \
