@@ -49,16 +49,16 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "fulgur";
-  version = "0.15.0";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "fulgur-app";
     repo = "Fulgur";
     rev = "v${version}";
-    hash = "sha256-9USvUatVkxM8W+43GAJSVV6S43y9Hg/2pUtezWkNBIM=";
+    hash = "sha256-TF9dKPFH/MZZC2upROwU5MEloJILkB0tlt0d7WvsI64=";
   };
 
-  cargoHash = "sha256-s0Tf+zAduLcrL11xm/tBkqPby0QUy1XqivadF78ALUM=";
+  cargoHash = "sha256-5mM2iG5/m6EOLon8Y/zpPlalr5qlGR0P9+UGPbpYVb0=";
 
   cargoBuildFlags = [ "--ignore-rust-version" ];
 
