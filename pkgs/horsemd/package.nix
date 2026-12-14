@@ -30,16 +30,16 @@ let
 in
 buildNpmPackage rec {
   pname = "horsemd";
-  version = "0.14.13";
+  version = "0.14.15";
 
   src = fetchFromGitHub {
     owner = "BND-1";
     repo = "horseMD";
     rev = "v${version}";
-    hash = "sha256-JWAmqWqRH0v/XfG/QC8OWLJZhxpLobS6h5mffpR5ZH4=";
+    hash = "sha256-CtClKvmz+ngCswGTWnT/VwJJ6vCe9kqU5ybYZhkCuSo=";
   };
 
-  npmDepsHash = "sha256-21NOR3aV++3KUFjW8hKftfDwj0E+o3o3i4gZGWtff80=";
+  npmDepsHash = "sha256-aQICTX1VroTvhHZiSFAIQgvJ+CgTWECI9p2+Ju2UQ24=";
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
