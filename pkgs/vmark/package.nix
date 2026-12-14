@@ -25,13 +25,13 @@
 
 let
   pname = "vmark";
-  version = "1.0.15";
+  version = "1.0.16";
 
   src = fetchFromGitHub {
     owner = "xiaolai";
     repo = "vmark";
     rev = "v${version}";
-    hash = "sha256-CIN0hMPLUR9viznOaAWgKyEYkdPwdYsycZapXWcbg6w=";
+    hash = "sha256-v05URpr5/YGs6vrBId87JDq2nppw+0qJksAZ0v4TmRk=";
   };
 
   targetTriple =
@@ -93,7 +93,7 @@ rustPlatform.buildRustPackage {
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
 
-  cargoHash = "sha256-uzgWUN+w4hbotXAG809LSFZeuCScHF6oYEStr6R8dy0=";
+  cargoHash = "sha256-uED//Ip5CkKXaZmC3VFe/FVoGY0DYUbMGm0bSKCKaL4=";
   pnpmRoot = ".";
 
   nativeBuildInputs = [
