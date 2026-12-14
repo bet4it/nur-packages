@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   pkg-config,
   cmake,
@@ -29,6 +29,8 @@
 }:
 
 let
+  rustPlatform = rustPackages_1_100.rustPlatform;
+
   desktopItem = makeDesktopItem {
     name = "Fulgur";
     exec = "Fulgur %F";
@@ -59,8 +61,6 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-5mM2iG5/m6EOLon8Y/zpPlalr5qlGR0P9+UGPbpYVb0=";
-
-  cargoBuildFlags = [ "--ignore-rust-version" ];
 
   nativeBuildInputs = [
     pkg-config
