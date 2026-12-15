@@ -1,6 +1,6 @@
 {
   lib,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   pkg-config,
   cmake,
@@ -29,6 +29,9 @@
   nix-update-script,
 }:
 
+let
+  rustPlatform = rustPackages_1_100.rustPlatform;
+in
 rustPlatform.buildRustPackage rec {
   pname = "nyaterm";
   version = "2.1.2";
