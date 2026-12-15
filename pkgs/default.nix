@@ -21,6 +21,7 @@ rec {
   usbee = pkgs.callPackage ./usbee/package.nix { inherit usbeehive; };
   vmark = pkgs.callPackage ./vmark/package.nix { };
   usbeehive = pkgs.callPackage ./usbeehive/package.nix { };
+  winc = pkgs.callPackage ./winc/package.nix { };
   fast-resume = pkgs.callPackage ./fast-resume/package.nix { };
   fulgur = pkgs.callPackage ./fulgur/package.nix { };
   gitdesktop = pkgs.callPackage ./gitdesktop/package.nix { };
