@@ -94,6 +94,11 @@ rustPlatform.buildRustPackage rec {
   ];
 
   postPatch = ''
+    substituteInPlace Cargo.toml \
+      --replace-fail '[profile.release.package.nyaterm-i18n]
+opt-level = 1' '[profile.release.package.nyaterm-i18n]
+opt-level = 0'
+
     libappindicatorSys=$(find $cargoDepsCopy -path '*/libappindicator-sys-*/src/lib.rs' -print -quit)
     if [ -n "$libappindicatorSys" ]; then
       substituteInPlace "$libappindicatorSys" \
