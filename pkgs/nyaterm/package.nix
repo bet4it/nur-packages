@@ -1,6 +1,6 @@
 {
   lib,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   pkg-config,
   cmake,
@@ -29,18 +29,21 @@
   nix-update-script,
 }:
 
+let
+  rustPlatform = rustPackages_1_100.rustPlatform;
+in
 rustPlatform.buildRustPackage rec {
   pname = "nyaterm";
-  version = "2.0.9";
+  version = "2.1.2";
 
   src = fetchFromGitHub {
     owner = "nyakang";
     repo = "nyaterm";
     rev = "v${version}";
-    hash = "sha256-yHq1sWWFdf14nK0IoF5rdzdsUIOWJUjEYs1NovbWM7k=";
+    hash = "sha256-S6D33Mqv9b+rABRpEwtIGFUxI9uEFQePmOM2qhBnPao=";
   };
 
-  cargoHash = "sha256-AoLKVBQMnCjeNp/kXO4SJrRBaUbhOiqj8JyJrnBZu3c=";
+  cargoHash = "sha256-w6C5Em362iOLQBfi3PCYZYUGWPCkukp/6vRJBAbuqN4=";
 
   cargoBuildFlags = [
     "-p"
@@ -91,6 +94,11 @@ rustPlatform.buildRustPackage rec {
   ];
 
   postPatch = ''
+    substituteInPlace Cargo.toml \
+      --replace-fail '[profile.release.package.nyaterm-i18n]
+opt-level = 1' '[profile.release.package.nyaterm-i18n]
+opt-level = 0'
+
     libappindicatorSys=$(find $cargoDepsCopy -path '*/libappindicator-sys-*/src/lib.rs' -print -quit)
     if [ -n "$libappindicatorSys" ]; then
       substituteInPlace "$libappindicatorSys" \
