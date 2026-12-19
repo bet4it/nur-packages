@@ -1,21 +1,21 @@
 {
-  "tesseractRsVersion": "0.4.2",
+  "tesseractRsVersion": "0.5.2",
   "leptonicaSrc": {
     "url": "https://github.com/DanBloomberg/leptonica/archive/refs/tags/1.87.0.zip",
     "hash": "sha256-d67gxWmWN3WfSPuHrjpC+emLyQswJbKV7gzm7D4bpI0="
   },
   "tesseractSrc": {
-    "url": "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.2.zip",
-    "hash": "sha256-VLmKwycJK66fFkdWOSYO5OJkJC8MTWKTQWIVb243ekc="
+    "url": "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.zip",
+    "hash": "sha256-eK+BDUcwEay7Irev35Byl3YdDuGoYbyRHTe3hulT0H8="
   },
   "pdfium": {
     "x86_64-linux": {
-      "url": "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8172/pdfium-linux-x64.tgz",
-      "hash": "sha256-hWLytWv/d7Gp9VmAf7QTOjiX1SKJc7NZPPVvxTfDy40="
+      "url": "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8193/pdfium-linux-x64.tgz",
+      "hash": "sha256-cQ8y8iWkAWH+CNCrrbkAZhqFp5lc5hjX5Wgl7GUh33U="
     },
     "aarch64-linux": {
-      "url": "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8172/pdfium-linux-arm64.tgz",
-      "hash": "sha256-sU9AomceyvbvLCEZ+o3A9ic7MtYUS6GR7SIGXc4A42c="
+      "url": "https://github.com/run-llama/pdfium-binaries/releases/download/chromium%2F8193/pdfium-linux-arm64.tgz",
+      "hash": "sha256-/ScGplOE+ZdhngLxHCaJvFYkymaAPgGbQA1UC359T3U="
     }
   }
 }

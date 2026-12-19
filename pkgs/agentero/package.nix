@@ -20,7 +20,7 @@
 }:
 
 let
-  version = "0.20.4";
+  version = "0.20.5";
 
   assets = lib.importJSON ./assets.json;
 
@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "poco-ai";
     repo = "Agentero";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-poyEHOMJYlfOEANy+BVLqH3lDhFTeKcPhionLJTP0Mg=";
+    hash = "sha256-mXyCXMfGzfDKcyJlkiAtaSLzSAjGS4EBb0J+7aVHPtA=";
   };
 
   # Vendor the whole workspace; the CLI depends on agentero_lib (src-tauri).
@@ -86,7 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # back to the workspace-root Cargo.lock.
   cargoRoot = "./.";
   buildAndTestSubdir = "cli";
-  cargoHash = "sha256-RfhxD4HB9q/3fJX3GAfjrr5oGaxWvbTZopVDWpnv5ys=";
+  cargoHash = "sha256-r3RnVCAzsrPLTZQwFxKEz6XNy+Fhm3AaBhW4eYliJAs=";
 
   doCheck = false;
 
