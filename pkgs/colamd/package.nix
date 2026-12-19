@@ -30,16 +30,16 @@ let
 in
 buildNpmPackage rec {
   pname = "colamd";
-  version = "2.8.4";
+  version = "2.8.5";
 
   src = fetchFromGitHub {
     owner = "marswaveai";
     repo = "ColaMD";
     rev = "v${version}";
-    hash = "sha256-VIXo83icjm1jIsyJa8/BMY1AXZsXVQZpy+9g8f8luSo=";
+    hash = "sha256-Qp6WVmUAhLHpFU5UrEZwJnW2Ckve1m+Hi8uJtNf9lr0=";
   };
 
-  npmDepsHash = "sha256-1gW+guLhzbI8jfI4reyYMFJM/V+ItGoEWU+TaxASsZg=";
+  npmDepsHash = "sha256-IXDCl0IjKDidmbyVMuU6dPofSw73tvIFmuZKJrEAjLc=";
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
