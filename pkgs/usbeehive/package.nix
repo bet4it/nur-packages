@@ -8,13 +8,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "usbeehive";
-  version = "0.12.1";
+  version = "0.14.0";
 
   src = fetchFromGitHub {
     owner = "abrauchli";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-zaGUIs/A6UXlsK8uSsMrsdTzQFfCDpsEmJB+lz2O7Pg=";
+    hash = "sha256-6YCv2ts+70ClLrxaTiwIBNA/d14k+fMI6pzliPTGoNg=";
   };
 
   nativeBuildInputs = [
@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
     systemdLibs
   ];
 
-  cargoHash = "sha256-4JO9WaVYvBBCt3hVdigMhXrtVOM5t7ZEvVgsOESTVhw=";
+  cargoHash = "sha256-Ixfu30aWcP4GzTEFeCBZFsEkpRhatQHH0Hl8AKdbYDg=";
 
   meta = with lib; {
     description = "A brief description of your package";
