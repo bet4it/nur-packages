@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "quinjet";
-  version = "0.0.101";
+  version = "0.0.103";
 
   src = fetchFromGitHub {
     owner = "pulkitxm";
     repo = "quinjet";
     tag = "v${version}";
-    hash = "sha256-L3oqBizrNGSWizlg5WLRCzUPf7ql16QS5hRSST7a0uY=";
+    hash = "sha256-KBDk1vS3CFKhe3CWbfRIXAySFJ45SJ047oC3b2YT2DE=";
   };
 
-  cargoHash = "sha256-uEx0gJLd9R4btro0mx2+2CP1F48n9aImWYRpt/eBmmU=";
+  cargoHash = "sha256-cUFzUbUSkmOcb4OPsfbQcxFqKvtPPbDcg0lNLhbFVlc=";
 
   nativeBuildInputs = [
     installShellFiles
