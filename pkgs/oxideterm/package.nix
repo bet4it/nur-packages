@@ -1,6 +1,6 @@
 {
   lib,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -30,6 +30,9 @@
   writableTmpDirAsHomeHook,
 }:
 
+let
+  rustPlatform = rustPackages_1_100.rustPlatform;
+in
 rustPlatform.buildRustPackage rec {
   pname = "oxideterm";
   version = "2.5.5";
