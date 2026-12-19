@@ -32,4 +32,5 @@ rec {
   gitty = pkgs.callPackage ./gitty/package.nix { };
   quinjet = pkgs.callPackage ./quinjet/package.nix { };
   sniffy = pkgs.callPackage ./sniffy/package.nix { };
+  gemini-desktop = pkgs.callPackage ./gemini-desktop/package.nix { };
 }
