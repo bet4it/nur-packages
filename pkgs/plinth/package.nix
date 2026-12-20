@@ -1,0 +1,103 @@
+{
+  lib,
+  rustPlatform,
+  fetchFromGitHub,
+  pkg-config,
+  makeWrapper,
+  fontconfig,
+  libxkbcommon,
+  wayland,
+  libX11,
+  libxcb,
+  libXcursor,
+  libXi,
+  libXrandr,
+  xdg-utils,
+  nix-update-script,
+}:
+
+rustPlatform.buildRustPackage rec {
+  pname = "plinth";
+  version = "0.1.0";
+
+  src = fetchFromGitHub {
+    owner = "DEEIX-AI";
+    repo = "plinth";
+    rev = "v${version}";
+    hash = "sha256-rXD1XIY4ujlmjEwQmulY8OJlCp+xxiA3fIVSw2D4+3o=";
+  };
+
+  cargoHash = "sha256-nZxi2O4a0NiBkimr40HfJOnN9jUNoues20P8tkKm8xc=";
+
+  cargoBuildFlags = [
+    "--package"
+    "plinth"
+    "--package"
+    "plinth-pty"
+  ];
+
+  nativeBuildInputs = [
+    pkg-config
+    makeWrapper
+  ];
+
+  buildInputs = [
+    fontconfig
+    libxkbcommon
+    wayland
+    libX11
+    libxcb
+    libXcursor
+    libXi
+    libXrandr
+  ];
+
+  doCheck = false;
+
+  postInstall = ''
+    install -Dm644 release/linux/plinth.desktop \
+      $out/share/applications/plinth.desktop
+    install -Dm644 release/linux/plinth-url-handler.desktop \
+      $out/share/applications/plinth-url-handler.desktop
+    install -Dm644 crates/plinth-app/assets/icon.svg \
+      $out/share/icons/hicolor/scalable/apps/plinth.svg
+    install -Dm644 LICENSE NOTICE -t $out/share/licenses/plinth
+  '';
+
+  postFixup = ''
+    wrapProgram $out/bin/plinth \
+      --prefix LD_LIBRARY_PATH : ${
+        lib.makeLibraryPath [
+          fontconfig
+          libxkbcommon
+          wayland
+          libX11
+          libxcb
+          libXcursor
+          libXi
+          libXrandr
+        ]
+      } \
+      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+  '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--url=https://github.com/DEEIX-AI/plinth"
+      "--use-github-releases"
+    ];
+  };
+
+  meta = {
+    description = "A local-first Markdown writing app";
+    homepage = "https://github.com/DEEIX-AI/plinth";
+    changelog = "https://github.com/DEEIX-AI/plinth/releases/tag/v${version}";
+    license = lib.licenses.gpl3Plus;
+    maintainers = [ ];
+    mainProgram = "plinth";
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
+  };
+}
