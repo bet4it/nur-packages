@@ -59,23 +59,23 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "cc-session";
-  version = "0.8.5";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "tyql688";
     repo = "cc-session";
     rev = "v${version}";
-    hash = "sha256-qT5QYD8dXWufSAWj/qRQVIl5vBcJsxbdD1uV/Bjvqqw=";
+    hash = "sha256-ow2jlwuvYkUyHKCzJcy6LtDTw5hueSTjjn/Z+6auBYY=";
   };
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-4xisBRlTIp5kSryJFO7F/WBWYjluhmqAMnohLUNx5A4=";
+  cargoHash = "sha256-C2wq+nTDCymOsybcqk6D3TxM65Rjbg6MNgnlRUEDNm8=";
 
   npmDeps = fetchNpmDeps {
     name = "${pname}-${version}-npm-deps";
     inherit src;
-    hash = "sha256-/C/1eiEm4QMcRrQSon5XaJSb37VN8OYlJEkoWO1A6f8=";
+    hash = "sha256-7HKAxzHA20OSYqW2VuxhtQj51zu/Nug0dI4ycotrb+w=";
   };
 
   npmFlags = [ "--legacy-peer-deps" ];
