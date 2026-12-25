@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation rec {
   pname = "gnome-shell-extension-usbee";
-  version = "3.1.0";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "abrauchli";
     repo = "usbee";
     rev = "v${version}";
-    hash = "sha256-Iovb6gnOg46tYraqjYgWbJ4IwMBHi+zmjv7Z20en4I4=";
+    hash = "sha256-0OWueiMHYMrEAqnW930hvXAZerR30TLq8mzURkijhOk=";
   };
 
   nativeBuildInputs = [
