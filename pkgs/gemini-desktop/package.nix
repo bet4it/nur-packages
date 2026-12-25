@@ -17,7 +17,10 @@
   libayatana-appindicator,
   xdg-utils,
   bubblewrap,
+  _experimental-update-script-combinators,
   nix-update-script,
+  python3,
+  writeShellApplication,
 }:
 
 let
@@ -48,6 +51,14 @@ let
       "-s"
       "-w"
     ];
+  };
+
+  updateCrx = writeShellApplication {
+    name = "gemini-desktop-update-crx";
+    runtimeInputs = [ python3 ];
+    text = ''
+      python3 ${./update-crx.py}
+    '';
   };
 in
 rustPlatform.buildRustPackage rec {
@@ -152,12 +163,15 @@ rustPlatform.buildRustPackage rec {
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--url=https://github.com/xxnuo/gemini-desktop-linux"
-      "--use-github-releases"
-    ];
-  };
+  passthru.updateScript = _experimental-update-script-combinators.sequence [
+    (nix-update-script {
+      extraArgs = [
+        "--url=https://github.com/xxnuo/gemini-desktop-linux"
+        "--use-github-releases"
+      ];
+    })
+    (lib.getExe updateCrx)
+  ];
 
   meta = {
     description = "Unofficial Linux port of the official Google Gemini desktop app";
