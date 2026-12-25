@@ -12,6 +12,7 @@
   libXcursor,
   libXi,
   libXrandr,
+  sqlite,
   xdg-utils,
   nix-update-script,
 }:
@@ -50,6 +51,7 @@ rustPlatform.buildRustPackage rec {
     libXcursor
     libXi
     libXrandr
+    sqlite
   ];
 
   doCheck = false;
@@ -76,6 +78,7 @@ rustPlatform.buildRustPackage rec {
           libXcursor
           libXi
           libXrandr
+          sqlite
         ]
       } \
       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
