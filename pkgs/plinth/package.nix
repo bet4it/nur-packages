@@ -12,22 +12,23 @@
   libXcursor,
   libXi,
   libXrandr,
+  sqlite,
   xdg-utils,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage rec {
   pname = "plinth";
-  version = "0.1.0";
+  version = "0.1.2";
 
   src = fetchFromGitHub {
     owner = "DEEIX-AI";
     repo = "plinth";
     rev = "v${version}";
-    hash = "sha256-rXD1XIY4ujlmjEwQmulY8OJlCp+xxiA3fIVSw2D4+3o=";
+    hash = "sha256-ZIp/wbF/b+WfPAz2ebKwz9r2ceBp26ikY2Pbm257kVU=";
   };
 
-  cargoHash = "sha256-nZxi2O4a0NiBkimr40HfJOnN9jUNoues20P8tkKm8xc=";
+  cargoHash = "sha256-yEC5Rj+H2lzEHkYvB1rlNoWJ0iAp9iXqK18gQ4GJ8us=";
 
   cargoBuildFlags = [
     "--package"
@@ -50,6 +51,7 @@ rustPlatform.buildRustPackage rec {
     libXcursor
     libXi
     libXrandr
+    sqlite
   ];
 
   doCheck = false;
@@ -76,6 +78,7 @@ rustPlatform.buildRustPackage rec {
           libXcursor
           libXi
           libXrandr
+          sqlite
         ]
       } \
       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
