@@ -30,13 +30,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "tizumark";
-  version = "1.2.9";
+  version = "1.3.0";
 
   src = fetchFromGitHub {
     owner = "tizuio";
     repo = "TizuMark";
     rev = "v${version}";
-    hash = "sha256-Xc3xzAhuOtAcoOFMfRZhN5CzSV1Z+BCdfCLjvcfnjbo=";
+    hash = "sha256-gpDKmDM9bL+dQT4QieZPMqCCyNpJ93Ej3Y6/e25rUnA=";
   };
 
   cargoRoot = "src-tauri";
@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage rec {
   npmDeps = fetchNpmDeps {
     name = "tizumark-${version}-npm-deps";
     inherit src;
-    hash = "sha256-wTHQ5CAhrd7/0UuXEnGdg7hO2EAteOtdkck5Gry5TCg=";
+    hash = "sha256-qvvMfl6opsdS3cmycE9S0/yh4yTHY/UAoLRW5c0uLoA=";
   };
 
   doCheck = false;
