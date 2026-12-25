@@ -102,10 +102,18 @@ rustPlatform.buildRustPackage rec {
     GEMINI_PKGVER="${upstreamVersion}" node gemini-desktop-bin/prepare.cjs \
       "$app_dir" gemini-desktop-bin/linux-patches.json
     install -Dm644 gemini-desktop-bin/linux.cjs "$app_dir/src/linux.cjs"
+    install -Dm644 gemini-desktop-bin/linux-capture.cjs "$app_dir/src/linux-capture.cjs"
+    install -Dm644 gemini-desktop-bin/linux-capture.py "$app_dir/src/linux-capture.py"
     install -Dm644 gemini-desktop-bin/linux-auth.cjs "$app_dir/src/linux-auth.cjs"
     install -Dm644 gemini-desktop-bin/linux-userscripts.cjs "$app_dir/src/linux-userscripts.cjs"
     install -Dm644 gemini-desktop-bin/linux-settings-userscripts.js \
       "$app_dir/src/settings/linux-settings-userscripts.js"
+    install -Dm644 gemini-desktop-bin/linux-whats-new.cjs "$app_dir/src/linux-whats-new.cjs"
+    install -Dm644 gemini-desktop-bin/release-notes.json "$app_dir/release-notes.json"
+    for wn_file in gemini-desktop-bin/whats_new/*; do
+      [ -f "$wn_file" ] || continue
+      install -Dm644 "$wn_file" "$app_dir/src/whats_new/$(basename "$wn_file")"
+    done
     for builtin in userscripts/*.js; do
       [ -f "$builtin" ] || continue
       install -Dm644 "$builtin" "$app_dir/userscripts/$(basename "$builtin")"
