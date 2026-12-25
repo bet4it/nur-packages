@@ -33,8 +33,8 @@ let
 
   crx = fetchurl {
     name = "Gemini-${upstreamVersion}.crx3";
-    url = "https://dl.google.com/release2/Google%20DeepMind/i34oq7qf64m3rcwc4yzyvwy4g4_${upstreamVersion}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${upstreamVersion}_all_cmibekepcjsvnrs6sf6ip4q5k4.crx3";
-    hash = "sha256-lv7NTbQ+RAOoEgU2rT74et5lpjNkp+Y69P/vq9Obcng=";
+    url = "https://dl.google.com/release2/Google%20DeepMind/lufid2vjwvnatiu4kxkng4jzlu_${upstreamVersion}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${upstreamVersion}_all_adfph33cte224sg7xikejoc2co2q.crx3";
+    hash = "sha256-3qw2E8ol3UQbO/G+rp0D+KdEwjPEy8okwoBaBpnZ+H8=";
   };
 
   connector = buildGo127Module {
@@ -42,19 +42,12 @@ let
     inherit version src;
     modRoot = "gemini-desktop-bin/connector";
     subPackages = [ "cmd/gemini-connector" ];
-    vendorHash = "sha256-0hZHgo149r9e/srzlR3CF1QnUN938xGysXCVCLusTns=";
+    vendorHash = "sha256-O80XZ0codOtVsjSf1QkcP60i3H75QUhuseuHXcZmF9I=";
     doCheck = false;
     ldflags = [
       "-s"
       "-w"
     ];
-    postPatch = ''
-      substituteInPlace gemini-desktop-bin/connector/internal/tools/sandbox.go \
-        --replace-fail '"/usr", "/bin", "/sbin", "/lib", "/lib64",' \
-          '"/usr", "/bin", "/sbin", "/lib", "/lib64", "/nix/store", "/run/current-system", "/etc/profiles", "/etc/static",' \
-        --replace-fail '"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",' \
-          '"PATH": "/etc/profiles/per-user/" + os.Getenv("USER") + "/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",'
-    '';
   };
 in
 rustPlatform.buildRustPackage rec {
