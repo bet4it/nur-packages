@@ -23,22 +23,22 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "markra";
-  version = "2.14.14";
+  version = "2.14.15";
 
   src = fetchFromGitHub {
     owner = "markrahq";
     repo = "markra";
     rev = "v${version}";
-    hash = "sha256-0Dnvtu0UL8/d45zN40sUIQawae9djaqt87tE/Mpog4c=";
+    hash = "sha256-AnecsonACRja3F1+N7o7MUhDmMrsza8ky4buzkaee0A=";
   };
 
   cargoRoot = "apps/desktop/src-tauri";
   buildAndTestSubdir = "apps/desktop/src-tauri";
-  cargoHash = "sha256-2H1MvkbUsm5ZxfD0Ath5MnZR5ScsSM9PtU56+kdJRIA=";
+  cargoHash = "sha256-ncWDJydo3fQePCMoPucD0tPjec2ah1ElnQkIg0C9gSw=";
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_10; }) {
     inherit pname version src;
-    hash = "sha256-XIw3NeszMUni7ZCNUFfA+GLSLTbzVQX9eqVxpzSZs04=";
+    hash = "sha256-9d+SMTqnRT9GQg6vJ0c+3UeqXegXwfchZjcKEJf8OY0=";
     fetcherVersion = 3;
   };
 
