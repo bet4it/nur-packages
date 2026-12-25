@@ -3,7 +3,6 @@
   buildNpmPackage,
   fetchFromGitHub,
   nix-update-script,
-  npm-lockfile-fix,
   rustPlatform,
   cargo-tauri,
   nodejs_22,
@@ -28,12 +27,7 @@ let
     owner = "jerrywu001";
     repo = "cc-sessions-viewer";
     rev = "v${version}";
-
-    postFetch = ''
-      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-    '';
-
-    hash = "sha256-6/EIjPKE3xu7fhGIzmEKBbdbjZyyL7pG+cEHDddDjdA=";
+    hash = "sha256-llrRdQ815X85vxIb3XUA8DooUa5Axa3gxthL+jvGb3M=";
   };
 
   frontend = buildNpmPackage {
@@ -41,7 +35,7 @@ let
     inherit version src;
 
     nodejs = nodejs_22;
-    npmDepsHash = "sha256-6gYjVUEhdH3kuR1BMdxYxWzGH95E5thUtvwn78DhWNg=";
+    npmDepsHash = "sha256-QeDoe8AA99SzaMY9XcFoLr50MHuwn+7VUJzj8dVVXyw=";
 
     dontNpmBuild = true;
     npmFlags = [
