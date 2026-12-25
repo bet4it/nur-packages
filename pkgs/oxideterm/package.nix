@@ -35,16 +35,16 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "oxideterm";
-  version = "2.5.5";
+  version = "2.5.7";
 
   src = fetchFromGitHub {
     owner = "AnalyseDeCircuit";
     repo = "oxideterm";
     tag = "v${version}";
-    hash = "sha256-N7hwOC2AO3H2BNXHfAFM2pXvGQfHG36PycACzmcZx74=";
+    hash = "sha256-/yEDJJ0wRdMT7N5RTEDZcFbTgTKEdzIVGeC5HRSPCFU=";
   };
 
-  cargoHash = "sha256-WPifjYdlOWXJrynwKAnD6Kh0BKtxJ0rXsVs4lvgzaf4=";
+  cargoHash = "sha256-lcYXCEUELUwPYQG+NIzjXyMuemRAlBYAzHHeNxI91Es=";
 
   cargoBuildFlags = [
     "-p"
@@ -115,11 +115,11 @@ rustPlatform.buildRustPackage rec {
 
     ln -s $out/bin/oxideterm-native $out/bin/OxideTerm
 
-    install -Dm644 crates/oxideterm-gpui-app/resources/icons/32x32.png $out/share/icons/hicolor/32x32/apps/com.oxideterm.app.png
-    install -Dm644 crates/oxideterm-gpui-app/resources/icons/64x64.png $out/share/icons/hicolor/64x64/apps/com.oxideterm.app.png
-    install -Dm644 crates/oxideterm-gpui-app/resources/icons/128x128.png $out/share/icons/hicolor/128x128/apps/com.oxideterm.app.png
-    install -Dm644 crates/oxideterm-gpui-app/resources/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/com.oxideterm.app.png
-    install -Dm644 crates/oxideterm-gpui-app/resources/icons/icon.png $out/share/icons/hicolor/512x512/apps/com.oxideterm.app.png
+    install -Dm644 crates/app/oxideterm-gpui-app/resources/icons/32x32.png $out/share/icons/hicolor/32x32/apps/com.oxideterm.app.png
+    install -Dm644 crates/app/oxideterm-gpui-app/resources/icons/64x64.png $out/share/icons/hicolor/64x64/apps/com.oxideterm.app.png
+    install -Dm644 crates/app/oxideterm-gpui-app/resources/icons/128x128.png $out/share/icons/hicolor/128x128/apps/com.oxideterm.app.png
+    install -Dm644 crates/app/oxideterm-gpui-app/resources/icons/128x128@2x.png $out/share/icons/hicolor/256x256/apps/com.oxideterm.app.png
+    install -Dm644 crates/app/oxideterm-gpui-app/resources/icons/icon.png $out/share/icons/hicolor/512x512/apps/com.oxideterm.app.png
 
     for size in 32x32 64x64 128x128 256x256 512x512; do
       ln -s com.oxideterm.app.png $out/share/icons/hicolor/$size/apps/oxideterm.png
