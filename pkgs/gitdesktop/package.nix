@@ -22,18 +22,18 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "gitdesktop";
-  version = "0.17.1";
+  version = "0.18.1";
 
   src = fetchFromGitHub {
     owner = "theBGuy";
     repo = "GitDesktop";
     rev = "v${version}";
-    hash = "sha256-0rvR4DwTBfUIJctoJqQvjia5YlcZNzld6iaXR3oMcRA=";
+    hash = "sha256-xcgnIsgTkDyZuz6Nnzi3dQ3Ym23iqspF9rFw+mKMVd8=";
   };
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_11; }) {
     inherit pname version src;
-    hash = "sha256-UPimz7JYfkgVodxKOnH+z2xuOnGxLdjfbFcJwmHF0/c=";
+    hash = "sha256-4dTHWKBcQAKhilkkm5pTv9eD+CY0a1+sQYCpBHc+2rU=";
     fetcherVersion = 4;
   };
 
