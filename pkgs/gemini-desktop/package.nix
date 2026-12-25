@@ -21,14 +21,14 @@
 }:
 
 let
-  version = "1.27.8-1";
+  version = "1.28.7-3";
   upstreamVersion = lib.head (lib.splitString "-" version);
 
   src = fetchFromGitHub {
     owner = "xxnuo";
     repo = "gemini-desktop-linux";
     rev = "v${version}";
-    hash = "sha256-8JksyA7tak2a4UchtGWqOWI/MbGmr/TMErEzH8+noMk=";
+    hash = "sha256-PbH51cixWyhPultqx1pJVa++56TZuO/ZvW0VPCNy4NY=";
   };
 
   crx = fetchurl {
