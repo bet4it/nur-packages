@@ -24,20 +24,20 @@
 }:
 
 let
-  version = "1.28.7-3";
+  version = "1.31.1-1";
   upstreamVersion = lib.head (lib.splitString "-" version);
 
   src = fetchFromGitHub {
     owner = "xxnuo";
     repo = "gemini-desktop-linux";
     rev = "v${version}";
-    hash = "sha256-PbH51cixWyhPultqx1pJVa++56TZuO/ZvW0VPCNy4NY=";
+    hash = "sha256-FBNfTQ78R59AAX7Ok17w6nOsRk7qmwXt4H6LACw7T8k=";
   };
 
   crx = fetchurl {
     name = "Gemini-${upstreamVersion}.crx3";
-    url = "https://dl.google.com/release2/Google%20DeepMind/lufid2vjwvnatiu4kxkng4jzlu_${upstreamVersion}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${upstreamVersion}_all_adfph33cte224sg7xikejoc2co2q.crx3";
-    hash = "sha256-3qw2E8ol3UQbO/G+rp0D+KdEwjPEy8okwoBaBpnZ+H8=";
+    url = "https://dl.google.com/release2/Google%20DeepMind/iwlf5cn2yh6pzn43afqq3btx2m_${upstreamVersion}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${upstreamVersion}_all_gtpbnx44ggespmhflteltr6klu.crx3";
+    hash = "sha256-2gIr4k/d87SRQOthl9DAcjUIXUaVs27kX3fluOo4HR8=";
   };
 
   connector = buildGo127Module {
