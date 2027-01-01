@@ -33,7 +33,7 @@
 }:
 
 let
-  version = "0.20.5";
+  version = "0.22.0";
 
   assets = lib.importJSON ./assets.json;
 
@@ -98,7 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "poco-ai";
     repo = "Agentero";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-mXyCXMfGzfDKcyJlkiAtaSLzSAjGS4EBb0J+7aVHPtA=";
+    hash = "sha256-UfomhyJdukGEZc+cqTHdjtxjQ5FuAMfwoo6Jl36MX48=";
   };
 
   # Vendor the whole workspace so the `cli` member (built in preBuild) is
@@ -107,12 +107,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # remove it to let cargo fall back to the workspace-root Cargo.lock.
   cargoRoot = "./.";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-r3RnVCAzsrPLTZQwFxKEz6XNy+Fhm3AaBhW4eYliJAs=";
+  cargoHash = "sha256-xIdPdww6W9UxY0sKkWYlI3VtOBcvXqPFXLc+s/npfQU=";
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_11; }) {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 4;
-    hash = "sha256-q8YGAE2y+vhuBCsQBGtriot7+a0wEKJKkqO+dwPsNYg=";
+    hash = "sha256-tHh1fN1XnJukcg5OZ3U/k3UKC4SYMp7MKXjmDHScH9c=";
   };
   pnpmRoot = ".";
 
