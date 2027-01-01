@@ -19,16 +19,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "plinth";
-  version = "0.1.2";
+  version = "0.1.6";
 
   src = fetchFromGitHub {
     owner = "DEEIX-AI";
     repo = "plinth";
     rev = "v${version}";
-    hash = "sha256-ZIp/wbF/b+WfPAz2ebKwz9r2ceBp26ikY2Pbm257kVU=";
+    hash = "sha256-+Y7jy8U77sgL+VrTIX0R/zy8CvDRpGwP/7+3l56HqLo=";
   };
 
-  cargoHash = "sha256-yEC5Rj+H2lzEHkYvB1rlNoWJ0iAp9iXqK18gQ4GJ8us=";
+  cargoHash = "sha256-yh0lfnrPX4VPxQVe7V2U6TnFRhZUKZh5swiKLunZE50=";
 
   cargoBuildFlags = [
     "--package"
