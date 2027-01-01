@@ -25,16 +25,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "winc";
-  version = "0.3.1030";
+  version = "0.4.408";
 
   src = fetchFromGitHub {
     owner = "DEEIX-AI";
     repo = "Winc";
     rev = "v${version}";
-    hash = "sha256-o79kwvV1AQsC6d3EvWu2+h1Jjhi8KT5YXFRiXqZlLOk=";
+    hash = "sha256-hjwnzUd7W+3BEI+TH2mfymfttI2m/eD+6zZKjN/ECbg=";
   };
 
-  cargoHash = "sha256-ih4XxP1MWDukAUbzbE5Dgxx9OZpGiPt0p4UN7pUA7go=";
+  cargoHash = "sha256-QdjK+43dMwcCvx/BBgHlYa9xdMlm0obG6s4Tgae84wY=";
 
   cargoBuildFlags = [
     "--package"
