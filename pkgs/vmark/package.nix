@@ -25,13 +25,13 @@
 
 let
   pname = "vmark";
-  version = "1.1.3";
+  version = "1.1.7";
 
   src = fetchFromGitHub {
     owner = "xiaolai";
     repo = "vmark";
     rev = "v${version}";
-    hash = "sha256-hQ7Nqf0VAoKHAw43MZRVHIK19L8a5oULpuoNEIJPRm0=";
+    hash = "sha256-jPVhLmvIHd1l8fVinDtcQfnPxpDC/l/Tg8AZX8zPZ7U=";
   };
 
   targetTriple =
@@ -45,7 +45,7 @@ let
 
   pnpmDeps = (fetchPnpmDeps.override { pnpm = pnpm_10; }) {
     inherit pname version src;
-    hash = "sha256-v9VKfaFEbYV5GTIGIMG+nO8lIfkXp+uXUubsZfplXe0=";
+    hash = "sha256-1EABDBxYNpckO5WzVIkxB8+/B2xwwXO6UVmeTEyYLGw=";
     fetcherVersion = 3;
   };
 
@@ -93,7 +93,7 @@ rustPlatform.buildRustPackage {
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
 
-  cargoHash = "sha256-gW3ZwvoIzmCw4si828tebXop0DdUj3yKbeJigeEmgTc=";
+  cargoHash = "sha256-EpXvB6nWF6cNI0/VuiolCqxBNRNCHMfUBh5vhXDj17A=";
   pnpmRoot = ".";
 
   nativeBuildInputs = [
