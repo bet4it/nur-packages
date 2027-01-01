@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "fast-resume";
-  version = "2.17.1";
+  version = "2.17.2";
 
   src = fetchFromGitHub {
     owner = "angristan";
     repo = "fast-resume";
     tag = "v${version}";
-    hash = "sha256-AOI1buXwFw3iNMfO9oSnaRMQ3fEr6kbTJ6we0aGYV7Q=";
+    hash = "sha256-ytoJuoK3c2KssWNhJIGX7TLgXAigolGroQHhlJnPCng=";
   };
 
-  cargoHash = "sha256-4n5kokFHB4nsiEvRC6OWxN+501R+agRJ6INRe0wtBOA=";
+  cargoHash = "sha256-A0I2mkrllSJSVffltoSKR/Ne/+bx/zSpAOHigMuN984=";
 
   dontCargoUseSystemLibs = true;
 
