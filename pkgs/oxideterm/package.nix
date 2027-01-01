@@ -35,16 +35,16 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "oxideterm";
-  version = "2.5.7";
+  version = "2.6.0";
 
   src = fetchFromGitHub {
     owner = "AnalyseDeCircuit";
     repo = "oxideterm";
     tag = "v${version}";
-    hash = "sha256-/yEDJJ0wRdMT7N5RTEDZcFbTgTKEdzIVGeC5HRSPCFU=";
+    hash = "sha256-YlNDOuilC39qxDdnFT8/g266vwsR8rwyUmNNVpuW0XM=";
   };
 
-  cargoHash = "sha256-lcYXCEUELUwPYQG+NIzjXyMuemRAlBYAzHHeNxI91Es=";
+  cargoHash = "sha256-kDuArn7E8YMzNAyHa8tWnrlklx0Vn4uPGLDi9Vz1aLk=";
 
   cargoBuildFlags = [
     "-p"
